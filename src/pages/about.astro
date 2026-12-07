@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site';
+---
+
+<Base
+  title="About | WAZ Solutions"
+  description="About WAZ Solutions, a registered software company in Lahore, Pakistan, with company details and contact information."
+  current="about"
+  cta
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>About WAZ Solutions</h1>
+      <p class="lead">A software company in Lahore that builds practical systems for everyday business problems: people waiting, stock moving, and customers who need to hear from you.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two-col">
+      <div>
+        <h2>Who we are</h2>
+        <p>WAZ Solutions is a software business registered with the Federal Board of Revenue of Pakistan. Our principal activity is computer software: we design, build, host and support software for businesses.</p>
+        <p>We work as a small team that covers product, technology and client support. Because we run our own products day to day, we build software that is meant to be used on a busy shop floor, at a restaurant door or in a warehouse aisle, not just in a demo.</p>
+        <p>NextInQue and our Warehouse Inventory Management system are products of WAZ Solutions. We also take on custom development for businesses with their own requirements.</p>
+      </div>
+      <div>
+        <h2>Company details</h2>
+        <dl class="details">
+          <div><dt>Business name</dt><dd>{company.name}</dd></div>
+          <div><dt>Principal activity</dt><dd>{company.activity}</dd></div>
+          <div><dt>Location</dt><dd>{company.address}</dd></div>
+          <div><dt>Phone</dt><dd><a href={company.phoneHref}>{company.phone}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
+          <div><dt>Website</dt><dd>{company.website}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-grey">
+    <div class="wrap">
+      <h2>What we care about</h2>
+      <div class="cols-3">
+        <div>
+          <h3>Clear pricing</h3>
+          <p>Every engagement starts with a written quotation that sets out fees, usage charges and terms before any work begins.</p>
+        </div>
+        <div>
+          <h3>Your data stays yours</h3>
+          <p>Data that clients and their customers put into our systems belongs to the client. We use it only to provide the service. See our <a href="privacy.html">Privacy Policy</a>.</p>
+        </div>
+        <div>
+          <h3>Software that is looked after</h3>
+          <p>We host, monitor and maintain what we deliver, and support requests are tracked from ticket to fix.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

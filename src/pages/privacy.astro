@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site';
+---
+
+<Base
+  title="Privacy Policy | WAZ Solutions"
+  description="Privacy policy of WAZ Solutions covering its website, NextInQue, warehouse inventory management, WhatsApp messaging and data deletion requests."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Privacy Policy</h1>
+      <p class="lead">Last updated: 8 December 2026</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap prose">
+      <p>Your privacy matters to us. This policy is written in plain language so that clients and their customers can understand what happens to their information.</p>
+
+      <h2>Who we are</h2>
+      <p>This policy is published by WAZ Solutions ("WAZ Solutions", "we", "us"), a software business registered in Pakistan and based in Lahore. It explains how we collect, use and protect personal information through this website and through our products and services, including NextInQue and our Warehouse Inventory Management system.</p>
+
+      <h2>Information we collect</h2>
+      <p><strong>Information you give us.</strong> When you email, call or message us, ask for a quotation, register for a product or raise a support ticket, we collect details such as your name, business name, job title, email address, phone number and the content of your message.</p>
+      <p><strong>Information from our clients' customers.</strong> Our products process information on behalf of the businesses that use them. For example, when a guest joins a NextInQue queue, makes a reservation or answers a survey, the system records their name, phone number, dine-in or takeaway choice, an optional email address, booking details and survey answers. In our Warehouse Inventory Management system we hold the account details of the client's staff and a record of the actions they take.</p>
+      <p><strong>Technical information.</strong> Our servers record standard technical data such as IP address, browser type, pages requested and the time of the request, to keep our services secure and working.</p>
+
+      <h2>How we use information</h2>
+      <ul>
+        <li>To provide, set up, operate and support our products and services.</li>
+        <li>To send WhatsApp messages that a service needs, such as queue updates, reservation confirmations and reminders, and feedback survey links, on behalf of the business the person visited.</li>
+        <li>To reply to enquiries, prepare quotations, invoice clients and handle support tickets.</li>
+        <li>To keep our systems secure, prevent misuse and fix problems.</li>
+        <li>To meet our legal, tax and accounting obligations.</li>
+      </ul>
+      <p>We do not sell personal information, and we do not use our clients' customer data for our own marketing.</p>
+
+      <h2>WhatsApp messaging</h2>
+      <p>Messages sent through our services use the WhatsApp Business Platform operated by Meta Platforms, Inc. and may pass through our messaging service providers. To deliver a message, the recipient's phone number and the message content are shared with these providers. Meta's own terms and privacy policy apply to WhatsApp. If you no longer want to receive messages from a business that uses our service, tell that business or contact us, and we will stop messages to your number for that business.</p>
+
+      <h2>Our role for client data</h2>
+      <p>When we process information on behalf of a client business, that business decides why and how the information is used, and we act on its instructions. Clients own the data they and their customers put into our systems. If you are a customer of one of our clients, you may contact that business directly, or contact us and we will pass your request on.</p>
+
+      <h2>When we share information</h2>
+      <ul>
+        <li><strong>Service providers</strong> who help us run our services, such as hosting, messaging and email providers, under obligations to protect the information.</li>
+        <li><strong>Meta</strong>, to deliver WhatsApp messages as described above.</li>
+        <li><strong>Authorities</strong>, where the law requires it.</li>
+        <li><strong>A successor business</strong>, if WAZ Solutions or its products are transferred, with this policy continuing to apply.</li>
+      </ul>
+
+      <h2>How long we keep information</h2>
+      <p>We keep personal information only as long as needed for the purposes above. Client data is kept for the length of the client's service and then deleted or returned as agreed with the client, except where we must keep records for legal, tax or accounting reasons.</p>
+
+      <h2>Security</h2>
+      <p>We protect information with measures that include access controls, role-based permissions, two-factor sign-in where available, encrypted connections and activity logs. No system is completely secure, but we work to protect the information we hold and to act quickly if something goes wrong.</p>
+
+      <h2>Where information is stored</h2>
+      <p>Our services and providers may store or process information on servers outside Pakistan. Where that happens, we take reasonable steps to make sure the information stays protected.</p>
+
+      <h2>Your choices and rights</h2>
+      <p>You may ask us to tell you what personal information we hold about you, to correct it, or to delete it. You may also ask us to stop sending you messages. We will respond within a reasonable time and may need to confirm your identity first.</p>
+
+      <h2 id="data-deletion">How to request data deletion</h2>
+      <p>To ask for your data to be deleted, email <a href={`mailto:${company.email}?subject=Data%20deletion%20request`}>{company.email}</a> with the subject "Data deletion request". Include your name, the phone number or email address you used, and the business or product involved. We will confirm when the deletion is complete, or explain if any information must be kept by law.</p>
+
+      <h2>Children</h2>
+      <p>Our website and services are meant for businesses and are not directed at children. We do not knowingly collect personal information from children.</p>
+
+      <h2>This website</h2>
+      <p>This website does not use advertising or tracking cookies. It loads fonts from Google Fonts, which means your browser connects to Google's servers when you visit.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>We may update this policy from time to time. The date at the top shows when it was last changed. Significant changes will be announced on this website.</p>
+
+      <h2>Contact us</h2>
+      <p>
+        WAZ Solutions<br />
+        {company.address}<br />
+        Email: <a href={`mailto:${company.email}`}>{company.email}</a><br />
+        Phone: <a href={company.phoneHref}>{company.phone}</a>
+      </p>
+    </div>
+  </section>
+</Base>

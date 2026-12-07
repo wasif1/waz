@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site';
+
+const interests = [
+  'NextInQue',
+  'Warehouse Inventory Management',
+  'Custom Software Development',
+  'WhatsApp Business Messaging',
+  'Something else',
+];
+---
+
+<Base
+  title="Contact | WAZ Solutions"
+  description="Contact WAZ Solutions in Lahore, Pakistan: email info@wazsolutions.com, phone +92 321 3388838."
+  current="contact"
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Contact us</h1>
+      <p class="lead">For product enquiries, demos, quotations or partnership questions, email or call us. Existing clients can also raise a support ticket from their account.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two-col">
+      <div>
+        <h2>Get in touch</h2>
+        <dl class="details">
+          <div><dt>Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
+          <div><dt>Phone</dt><dd><a href={company.phoneHref}>{company.phone}</a></dd></div>
+          <div><dt>Address</dt><dd>{company.address}</dd></div>
+        </dl>
+      </div>
+
+      <div>
+        <h2>Write to us</h2>
+        <p class="form-note">This opens a new email to {company.email} in your email app. Nothing is sent until you press send there.</p>
+        <form id="enquiry" novalidate>
+          <label>Your name <input name="name" type="text" autocomplete="name" required /></label>
+          <label><span>Company <span class="opt">(optional)</span></span><input name="company" type="text" autocomplete="organization" /></label>
+          <label>Interested in
+            <select name="interest" required>
+              {interests.map((i) => <option>{i}</option>)}
+            </select>
+          </label>
+          <label>Message <textarea name="message" required></textarea></label>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+          <button class="btn btn-ink" type="submit">Write email</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ email: company.email }}>
+    const form = document.getElementById('enquiry');
+    const msg = form.querySelector('.form-msg');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const name = String(d.get('name') || '').trim();
+      const companyName = String(d.get('company') || '').trim();
+      const interest = String(d.get('interest') || '');
+      const message = String(d.get('message') || '').trim();
+      if (!name || !message) {
+        msg.textContent = 'Please add your name and a message.';
+        msg.className = 'form-msg error';
+        return;
+      }
+      const subject = `Enquiry: ${interest}${companyName ? ` - ${companyName}` : ''}`;
+      const body = `${message}\n\n${name}${companyName ? `\n${companyName}` : ''}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      msg.className = 'form-msg';
+      msg.textContent = `If your email app did not open, write to ${email} directly.`;
+    });
+  </script>
+</Base>

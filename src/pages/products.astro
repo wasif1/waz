@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+
+type Product = {
+  id: string; name: string; kicker: string; c: string; soon?: boolean;
+  intro: string; link?: { href: string; label: string; external?: boolean };
+  features: [string, string][];
+};
+
+const products: Product[] = [
+  {
+    id: 'nextinque', name: 'NextInQue', kicker: 'Queue, reservations and feedback', c: 'var(--niq)',
+    intro: 'NextInQue is a WAZ Solutions product for restaurants, clinics, hospitals and any place where people wait. It has three modules that can be used together or on their own.',
+    link: { href: 'https://nextinque.com', label: 'Visit nextinque.com', external: true },
+    features: [
+      ['Queue management', 'One QR code at the entrance or entry counter. Guests enter their name, choose dine-in or takeaway and add a phone number, then receive a WhatsApp message with a link to their live place in the queue. Staff see dine-in and takeaway queues side by side.'],
+      ['Dynamic QR codes', 'The queue QR code changes regularly, so it only works for guests who are actually at your door.'],
+      ['Reservation management', 'Guests call or message you as usual. Staff check availability on a calendar that prevents double-booking, enter the booking, and the guest gets a WhatsApp confirmation and a reminder about 30 minutes before.'],
+      ['Survey and feedback', 'After a dine-in or takeaway visit, guests receive a short survey link after a delay you choose, such as 30 minutes.'],
+      ['Set up and managed by us', 'We configure each module for your business and keep it running. Clients register at nextinque.com to get started.'],
+    ],
+  },
+  {
+    id: 'wms', name: 'Warehouse Inventory Management', kicker: 'Stock control', c: 'var(--wms)',
+    intro: 'A web-based system for businesses that store and move goods. It keeps stock accurate across locations and makes sure every change is approved and recorded.',
+    link: { href: 'contact.html', label: 'Ask for a demo' },
+    features: [
+      ['Items and stock', 'SKUs with case packs, bulk import from CSV, and stock tracked across multiple locations.'],
+      ['Order workflows', 'Inbound, transfer, reserved and outbound orders, with approvals before stock moves.'],
+      ['Approvals and audits', 'Inventory adjustments and audits need owner approval, all gathered in one approval queue.'],
+      ['Roles and access', 'Super admin, admin and operator roles, with access that can be limited to specific locations.'],
+      ['Reports and records', 'A dashboard, CSV reports and a tamper-evident activity log of every change.'],
+      ['Security and language', 'Two-factor sign-in. English and Urdu, with a right-to-left layout for Urdu.'],
+      ['Hosting', 'Run in the cloud by us, or installed on your own server.'],
+    ],
+  },
+  {
+    id: 'custom-software', name: 'Custom Software Development', kicker: 'Built to order', c: 'var(--custom)',
+    intro: 'When off-the-shelf software does not fit, we design and build systems around your process, then host and maintain them.',
+    link: { href: 'contact.html', label: 'Discuss a project' },
+    features: [
+      ['Business web platforms', 'Customer portals, booking systems and online services tailored to your workflow.'],
+      ['Internal tools', 'Admin panels, dashboards, approval flows and reporting for your team.'],
+      ['Integrations', 'Connecting your systems with each other and with services such as WhatsApp messaging.'],
+      ['Ongoing care', 'Hosting, maintenance and improvements after launch.'],
+    ],
+  },
+  {
+    id: 'whatsapp', name: 'WhatsApp Business Messaging', kicker: 'Customer messaging', c: 'var(--wa)', soon: true,
+    intro: 'We are preparing a service that lets businesses send the messages their customers rely on through WhatsApp. It is not yet available. Contact us to hear when it launches.',
+    features: [
+      ['Service messages', 'Order updates, booking confirmations, reminders and similar messages your customers expect.'],
+      ['Your own number', "Messages sent from your business's WhatsApp number."],
+      ['Official platform', "Built on Meta's WhatsApp Business Platform and its messaging policies."],
+    ],
+  },
+];
+---
+
+<Base
+  title="Products | WAZ Solutions"
+  description="NextInQue queue, reservation and feedback platform, warehouse inventory management system, custom software development, and WhatsApp business messaging (coming soon) from WAZ Solutions."
+  current="products"
+  cta
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Products and services</h1>
+      <p class="lead">Software we have built and run ourselves, and development work for businesses that need something of their own.</p>
+    </div>
+  </section>
+
+  {products.map((p, i) => (
+    <section id={p.id} class:list={['product', { 'band-grey': i % 2 === 1 }]} style={`--c:${p.c}`}>
+      <div class="wrap product-grid">
+        <div>
+          <p class="kicker">{p.kicker}</p>
+          <h2><span class="swatch"></span>{p.name}{p.soon && <span class="soon">Coming soon</span>}</h2>
+          <p class="muted">{p.intro}</p>
+          {p.link && (
+            <p class="actions">
+              <a class="btn btn-ink" href={p.link.href} {...(p.link.external ? { target: '_blank', rel: 'noopener' } : {})}>{p.link.label}</a>
+            </p>
+          )}
+        </div>
+        <ul class="features">
+          {p.features.map(([t, d]) => <li><strong>{t}:</strong> {d}</li>)}
+        </ul>
+      </div>
+    </section>
+  ))}
+</Base>

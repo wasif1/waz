@@ -1,0 +1,123 @@
+---
+import { company, productLinks } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: 'home' | 'products' | 'about' | 'contact';
+  cta?: boolean;
+}
+const { title, description, current, cta = false } = Astro.props;
+
+const nav = [
+  { href: 'index.html', label: 'Home', key: 'home' },
+  { href: 'products.html', label: 'Products', key: 'products' },
+  { href: 'about.html', label: 'About', key: 'about' },
+  { href: 'contact.html', label: 'Contact', key: 'contact' },
+];
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0c0c0d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/assets/img/favicon.png', Astro.site).href} />
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Source+Sans+3:wght@400;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: company.name,
+      url: `https://${company.website}`,
+      logo: new URL('/assets/img/favicon.png', Astro.site).href,
+      email: company.email,
+      telephone: company.phone,
+      address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressCountry: 'PK' },
+    })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="index.html" class="brand" aria-label={`${company.name} home`}>
+          <img src="/assets/img/waz-logo-white.png" alt={company.name} width="746" height="182" />
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+
+      {cta && (
+        <section class="band band-dark cta">
+          <div class="wrap cta-inner">
+            <div>
+              <h2>Talk to us about your business.</h2>
+              <p>Tell us what you need and we will reply by email or phone.</p>
+            </div>
+            <a class="btn btn-light" href="contact.html">Contact WAZ Solutions</a>
+          </div>
+        </section>
+      )}
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <img src="/assets/img/waz-logo-white.png" alt={company.name} class="footer-logo" width="746" height="182" />
+          <p>WAZ Solutions builds and runs business software from Lahore, Pakistan.</p>
+        </div>
+        <div>
+          <h2>Products</h2>
+          <ul>{productLinks.map((p) => <li><a href={p.href}>{p.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <address>
+            {company.address}<br />
+            <a href={company.phoneHref}>{company.phone}</a><br />
+            <a href={`mailto:${company.email}`}>{company.email}</a>
+          </address>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>© 2026 WAZ Solutions. All rights reserved.</p>
+        <p>Registered with the Federal Board of Revenue, Pakistan</p>
+      </div>
+    </footer>
+  </body>
+</html>

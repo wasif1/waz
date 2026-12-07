@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/site';
+---
+
+<Base
+  title="Terms of Service | WAZ Solutions"
+  description="Terms of Service of WAZ Solutions for its website and software products and services."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Terms of Service</h1>
+      <p class="lead">Last updated: 8 December 2026</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap prose">
+      <p>Please read these terms before using our website or services.</p>
+
+      <h2>About these terms</h2>
+      <p>These terms apply to your use of the WAZ Solutions website and to our products and services. WAZ Solutions is a software business registered in Pakistan and based in Lahore. By using this website or our services, you agree to these terms.</p>
+
+      <h2>Our products and services</h2>
+      <p>We provide software products, including NextInQue and our Warehouse Inventory Management system, and custom software development. The scope, fees and timelines for each client are set out in a written quotation, agreement or order. Where a product has its own terms and conditions, such as those accepted when registering on the NextInQue portal, those terms also apply. If they conflict with these terms, the product terms and the client's quotation or agreement take priority.</p>
+
+      <h2>Accounts and access</h2>
+      <p>Clients are responsible for the accounts they create for their staff, for keeping sign-in details secure, and for activity under their accounts. Tell us promptly if you believe an account has been misused.</p>
+
+      <h2>Acceptable use</h2>
+      <p>You agree not to:</p>
+      <ul>
+        <li>use our services for anything unlawful, misleading or harmful;</li>
+        <li>send messages through our services to people who have not agreed to hear from you, or send spam;</li>
+        <li>try to access systems or data you are not authorised to access, or disrupt our services;</li>
+        <li>copy, resell or reverse-engineer our software except as allowed in writing.</li>
+      </ul>
+
+      <h2>WhatsApp and third-party services</h2>
+      <p>Some features depend on services we do not control, including the WhatsApp Business Platform operated by Meta. Clients using messaging features must follow Meta's WhatsApp Business policies and obtain any permissions their customers need to give. We are not responsible for interruptions, changes or charges caused by third-party services, though we will work to limit their effect on you.</p>
+
+      <h2>Fees and payment</h2>
+      <p>Fees, usage charges, payment terms and cancellation terms are stated in each quotation, invoice or agreement. Unless stated otherwise there, we may pause a service while a payment is overdue.</p>
+
+      <h2>Your data</h2>
+      <p>Clients own the data they and their customers enter into our services. We use it only to provide and support the services, as described in our <a href="privacy.html">Privacy Policy</a>. Clients are responsible for having a lawful basis to collect and use their customers' information.</p>
+
+      <h2>Intellectual property</h2>
+      <p>Our software, website, logos and content belong to WAZ Solutions or its licensors. Ownership of custom software built for a client is set out in that client's agreement. Nothing in these terms transfers ownership of our intellectual property to you.</p>
+
+      <h2>Availability and disclaimers</h2>
+      <p>We work to keep our services available and accurate, but we do not promise they will be uninterrupted or error-free. This website is provided for general information, and its content may change without notice.</p>
+
+      <h2>Limitation of liability</h2>
+      <p>To the extent the law allows, WAZ Solutions is not liable for indirect or consequential losses, such as lost profits, revenue or data, arising from the use of this website or our services. Our total liability to a client for any claim is limited to the fees the client paid us for the affected service in the three months before the claim arose, unless the client's agreement says otherwise.</p>
+
+      <h2>Links to other websites</h2>
+      <p>This website may link to other websites, such as nextinque.com. We are not responsible for the content or practices of websites we do not operate.</p>
+
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of Pakistan. The courts at Lahore have jurisdiction over any dispute arising from them.</p>
+
+      <h2>Changes to these terms</h2>
+      <p>We may update these terms from time to time. The date at the top shows when they were last changed. Continuing to use our website or services after a change means you accept the updated terms.</p>
+
+      <h2>Contact us</h2>
+      <p>
+        WAZ Solutions<br />
+        {company.address}<br />
+        Email: <a href={`mailto:${company.email}`}>{company.email}</a><br />
+        Phone: <a href={company.phoneHref}>{company.phone}</a>
+      </p>
+    </div>
+  </section>
+</Base>
