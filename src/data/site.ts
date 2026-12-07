@@ -11,8 +11,8 @@ export const company = {
 };
 
 export const productLinks = [
-  { href: 'products.html#nextinque', label: 'NextInQue' },
-  { href: 'products.html#wms', label: 'Warehouse Inventory Management' },
-  { href: 'products.html#custom-software', label: 'Custom Software Development' },
-  { href: 'products.html#whatsapp', label: 'WhatsApp Business Messaging' },
+  { href: '/products#nextinque', label: 'NextInQue' },
+  { href: '/products#wms', label: 'Warehouse Inventory Management' },
+  { href: '/products#custom-software', label: 'Custom Software Development' },
+  { href: '/products#whatsapp', label: 'WhatsApp Business Messaging' },
 ];

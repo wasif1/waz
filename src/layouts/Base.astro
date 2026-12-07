@@ -10,12 +10,13 @@ interface Props {
 const { title, description, current, cta = false } = Astro.props;
 
 const nav = [
-  { href: 'index.html', label: 'Home', key: 'home' },
-  { href: 'products.html', label: 'Products', key: 'products' },
-  { href: 'about.html', label: 'About', key: 'about' },
-  { href: 'contact.html', label: 'Contact', key: 'contact' },
+  { href: '/', label: 'Home', key: 'home' },
+  { href: '/products', label: 'Products', key: 'products' },
+  { href: '/about', label: 'About', key: 'about' },
+  { href: '/contact', label: 'Contact', key: 'contact' },
 ];
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, '');
+const canonical = new URL(cleanPath, Astro.site).href;
 ---
 
 <!doctype html>
@@ -57,7 +58,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a href="index.html" class="brand" aria-label={`${company.name} home`}>
+        <a href="/" class="brand" aria-label={`${company.name} home`}>
           <img src="/assets/img/waz-logo-white.png" alt={company.name} width="746" height="182" />
         </a>
         <nav aria-label="Main">
@@ -80,7 +81,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
               <h2>Talk to us about your business.</h2>
               <p>Tell us what you need and we will reply by email or phone.</p>
             </div>
-            <a class="btn btn-light" href="contact.html">Contact WAZ Solutions</a>
+            <a class="btn btn-light" href="/contact">Contact WAZ Solutions</a>
           </div>
         </section>
       )}
@@ -99,10 +100,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         <div>
           <h2>Company</h2>
           <ul>
-            <li><a href="about.html">About us</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="privacy.html">Privacy Policy</a></li>
-            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="/about">About us</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
           </ul>
         </div>
         <div>

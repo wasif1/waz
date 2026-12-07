@@ -4,14 +4,14 @@ Company website for WAZ Solutions, built with **Astro** as plain static HTML and
 
 ## Pages
 
-| Page | Source | Output |
+| Page | Source | URL |
 |---|---|---|
-| Home | `src/pages/index.astro` | `index.html` |
-| Products | `src/pages/products.astro` | `products.html` (`#nextinque`, `#wms`, `#custom-software`, `#whatsapp`) |
-| About | `src/pages/about.astro` | `about.html` |
-| Contact | `src/pages/contact.astro` | `contact.html` |
-| Privacy Policy | `src/pages/privacy.astro` | `privacy.html` (includes `#data-deletion`) |
-| Terms of Service | `src/pages/terms.astro` | `terms.html` |
+| Home | `src/pages/index.astro` | `/` |
+| Products | `src/pages/products.astro` | `/products` (`#nextinque`, `#wms`, `#custom-software`, `#whatsapp`) |
+| About | `src/pages/about.astro` | `/about` |
+| Contact | `src/pages/contact.astro` | `/contact` |
+| Privacy Policy | `src/pages/privacy.astro` | `/privacy` (includes `#data-deletion`) |
+| Terms of Service | `src/pages/terms.astro` | `/terms` |
 
 - The header, call-to-action band and footer are in `src/layouts/Base.astro`.
 - Company details (phone, email, location) are in `src/data/site.ts`. Change them there and they update on every page.
