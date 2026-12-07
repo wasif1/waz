@@ -6,7 +6,7 @@ A one-page product website built with **Astro 7** and **Tailwind CSS v4**. It de
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/waz/
+npm run dev      # http://localhost:4321/
 npm run build    # output in dist/
 ```
 
@@ -20,6 +20,6 @@ npm run build    # output in dist/
 
 1. In the repo, go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
 2. Push to `main`. `.github/workflows/deploy.yml` builds the site and publishes it to
-   `https://wasif1.github.io/waz/`.
+   `https://www.wazsolutions.com` (custom domain, see `public/CNAME`).
 
-If you use a custom domain (or a `<user>.github.io` repo), set `base: '/'` in `astro.config.mjs`.
+To serve from `https://wasif1.github.io/waz/` instead, set `base: '/waz'` in `astro.config.mjs`.

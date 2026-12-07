@@ -2,10 +2,10 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
-// GitHub Pages: https://<user>.github.io/<repo>/
-// If you use a custom domain or a <user>.github.io repo, set base to '/'.
+// Served at the custom domain www.wazsolutions.com (GitHub Pages).
+// To serve from https://wasif1.github.io/waz/ instead, set site to that host and base to '/waz'.
 export default defineConfig({
-  site: 'https://wasif1.github.io',
-  base: '/waz',
+  site: 'https://www.wazsolutions.com',
+  base: '/',
   vite: { plugins: [tailwindcss()] },
 });
