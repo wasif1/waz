@@ -206,21 +206,35 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; }
 @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
 
-/* ---------- Contact form ---------- */
-form { display: grid; gap: 18px; }
-label { display: grid; gap: 6px; font-weight: 700; }
-label > span:first-child { display: block; }
-label .opt { font-weight: 400; color: var(--muted); }
-input, select, textarea {
-  font: inherit; color: var(--text); background: var(--bg);
-  border: 1px solid var(--rule); border-bottom: 2px solid var(--text);
-  border-radius: 0; padding: 11px 12px; width: 100%;
+/* ---------- Contact ---------- */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 80px; align-items: start; }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+.contact-email {
+  display: inline-block; font-family: var(--font-head); font-weight: 800; font-stretch: 112%;
+  font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.15; text-decoration: none;
+  word-break: break-word; margin-bottom: 0.4em;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat;
+  transition: background-size .25s;
 }
-textarea { min-height: 160px; resize: vertical; }
+.contact-email:hover { background-size: 100% 3px; }
+.btn-icon { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font: inherit; font-weight: 700; }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--rule); }
+.btn-ghost:hover { border-color: var(--text); }
+.copy-msg { min-height: 1.6em; margin: 10px 0 0; font-weight: 600; color: var(--muted); }
+.contact-details { margin-top: 32px; }
+.contact-details > div { grid-template-columns: 120px 1fr; }
+.topics { list-style: none; margin: 24px 0 16px; padding: 0; border-top: 2px solid var(--text); }
+.topics a {
+  display: flex; align-items: center; gap: 4px 6px; padding: 18px 4px;
+  border-bottom: 1px solid var(--rule); text-decoration: none; transition: background .15s, padding .15s;
+}
+.topics a:hover { background: var(--grey-band); padding-inline: 14px; }
+.topic-text { display: grid; flex: 1; }
+.topic-text strong { font-size: 1.05rem; }
+.topic-text span { color: var(--muted); font-size: 0.95rem; }
+.topic-go { font-size: 1.3rem; transition: transform .15s; }
+.topics a:hover .topic-go { transform: translateX(4px); }
 .form-note { color: var(--muted); font-size: 0.95rem; }
-.form-msg { min-height: 1.6em; font-weight: 600; margin: 0; }
-.form-msg.error { color: light-dark(#a3261d, #ff8a80); }
-form .btn { justify-self: start; cursor: pointer; font: inherit; font-weight: 700; }
 
 /* ---------- Legal pages ---------- */
 .prose { max-width: 46rem; }

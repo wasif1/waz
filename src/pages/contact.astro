@@ -2,12 +2,17 @@
 import Base from '../layouts/Base.astro';
 import { company } from '../data/site';
 
-const interests = [
-  'NextInQue',
-  'Warehouse Inventory Management',
-  'Custom Software Development',
-  'WhatsApp Business Messaging',
-  'Something else',
+// Pre-filled email template so enquiries arrive with the details we need.
+const body = 'Name:\nCompany:\nPhone (optional):\n\nHow can we help?\n';
+const mailto = (subject: string) =>
+  `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+const topics = [
+  { name: 'NextInQue', note: 'Queues, reservations and feedback', c: 'var(--niq)' },
+  { name: 'Warehouse Inventory Management', note: 'Demos and pricing', c: 'var(--wms)' },
+  { name: 'Custom Software Development', note: 'Discuss a project', c: 'var(--custom)' },
+  { name: 'WhatsApp Business Messaging', note: 'Hear when it launches', c: 'var(--wa)' },
+  { name: 'Partnerships', note: 'Resellers and collaborations', c: 'var(--muted)' },
 ];
 ---
 
@@ -24,55 +29,65 @@ const interests = [
   </section>
 
   <section class="band">
-    <div class="wrap two-col">
-      <div>
-        <h2>Get in touch</h2>
-        <dl class="details">
-          <div><dt>Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
-          <div><dt>Phone</dt><dd><a href={company.phoneHref}>{company.phone}</a></dd></div>
-          <div><dt>Address</dt><dd>{company.address}</dd></div>
+    <div class="wrap contact-grid">
+      <div class="contact-main">
+        <p class="eyebrow">Email us</p>
+        <a class="contact-email" href={mailto('Enquiry from wazsolutions.com')}>{company.email}</a>
+        <p class="muted">Write to us about anything. The button opens a new email in your email app, ready to send.</p>
+        <div class="actions">
+          <a class="btn btn-ink btn-icon" href={mailto('Enquiry from wazsolutions.com')}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="m3 7 9 6 9-6" /></svg>
+            Email us
+          </a>
+          <button class="btn btn-ghost btn-icon" type="button" id="copy-email" data-email={company.email}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="1" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
+            <span>Copy email address</span>
+          </button>
+        </div>
+        <p class="copy-msg" role="status" aria-live="polite"></p>
+
+        <dl class="details contact-details">
+          <div>
+            <dt>Phone</dt>
+            <dd><a href={company.phoneHref}>{company.phone}</a></dd>
+          </div>
+          <div><dt>Location</dt><dd>{company.address}</dd></div>
+          <div><dt>Support</dt><dd>Existing clients can raise a ticket from their account.</dd></div>
         </dl>
       </div>
 
       <div>
-        <h2>Write to us</h2>
-        <p class="form-note">This opens a new email to {company.email} in your email app. Nothing is sent until you press send there.</p>
-        <form id="enquiry" novalidate>
-          <label>Your name <input name="name" type="text" autocomplete="name" required /></label>
-          <label><span>Company <span class="opt">(optional)</span></span><input name="company" type="text" autocomplete="organization" /></label>
-          <label>Interested in
-            <select name="interest" required>
-              {interests.map((i) => <option>{i}</option>)}
-            </select>
-          </label>
-          <label>Message <textarea name="message" required></textarea></label>
-          <p class="form-msg" role="status" aria-live="polite"></p>
-          <button class="btn btn-ink" type="submit">Write email</button>
-        </form>
+        <p class="eyebrow">Or choose a topic</p>
+        <h2>What would you like to talk about?</h2>
+        <ul class="topics">
+          {topics.map((t) => (
+            <li>
+              <a href={mailto(`Enquiry: ${t.name}`)}>
+                <span class="swatch" style={`--c:${t.c}`}></span>
+                <span class="topic-text"><strong>{t.name}</strong><span>{t.note}</span></span>
+                <span class="topic-go" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="form-note">Each topic opens a new email with the subject filled in. Nothing is sent until you press send. If your email app does not open, write to <a href={`mailto:${company.email}`}>{company.email}</a> directly.</p>
       </div>
     </div>
   </section>
 
-  <script is:inline define:vars={{ email: company.email }}>
-    const form = document.getElementById('enquiry');
-    const msg = form.querySelector('.form-msg');
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const d = new FormData(form);
-      const name = String(d.get('name') || '').trim();
-      const companyName = String(d.get('company') || '').trim();
-      const interest = String(d.get('interest') || '');
-      const message = String(d.get('message') || '').trim();
-      if (!name || !message) {
-        msg.textContent = 'Please add your name and a message.';
-        msg.className = 'form-msg error';
-        return;
+  <script is:inline>
+    const btn = document.getElementById('copy-email');
+    const msg = document.querySelector('.copy-msg');
+    btn.addEventListener('click', async () => {
+      const email = btn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        btn.querySelector('span').textContent = 'Copied';
+        msg.textContent = `${email} copied to your clipboard.`;
+        setTimeout(() => { btn.querySelector('span').textContent = 'Copy email address'; msg.textContent = ''; }, 2500);
+      } catch {
+        msg.textContent = `Our email is ${email}`;
       }
-      const subject = `Enquiry: ${interest}${companyName ? ` - ${companyName}` : ''}`;
-      const body = `${message}\n\n${name}${companyName ? `\n${companyName}` : ''}`;
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      msg.className = 'form-msg';
-      msg.textContent = `If your email app did not open, write to ${email} directly.`;
     });
   </script>
 </Base>
